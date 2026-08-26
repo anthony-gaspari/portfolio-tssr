@@ -1,0 +1,1192 @@
+<title>Infrastructure 10.42</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<style>
+:root{
+  --bg:#f1f3f5;
+  --surface:#ffffff;
+  --surface-2:#e7eaee;
+  --line:#d3d9df;
+  --line-strong:#b4bdc6;
+  --ink:#13181e;
+  --ink-2:#3d4751;
+  --ink-3:#6d7883;
+  --accent:#9c6414;
+  --accent-hi:#7d4f0d;
+  --accent-soft:#f0e4cf;
+  --fiber:#0f6b70;
+  --fiber-soft:#dceceb;
+  --ok:#2c7148;
+  --ok-soft:#dbeade;
+  --warn:#8f6209;
+  --warn-soft:#f3e7cd;
+  --stop:#95331f;
+  --stop-soft:#f2ddd7;
+  --plan:#5c6771;
+  --plan-soft:#e3e7eb;
+
+  --hero-bg:#0f1319;
+  --hero-line:#2a323b;
+  --hero-ink:#eef1f4;
+  --hero-ink-2:#98a4b0;
+  --hero-accent:#d99a3e;
+
+  --sans:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1319;
+    --surface:#161b21;
+    --surface-2:#1e242c;
+    --line:#2a323b;
+    --line-strong:#3a444f;
+    --ink:#e5eaef;
+    --ink-2:#aeb9c4;
+    --ink-3:#7b8792;
+    --accent:#d99a3e;
+    --accent-hi:#e8b263;
+    --accent-soft:#33280f;
+    --fiber:#4fb3b8;
+    --fiber-soft:#122b2c;
+    --ok:#5db47f;
+    --ok-soft:#14291d;
+    --warn:#d3a24a;
+    --warn-soft:#2c2413;
+    --stop:#d1745e;
+    --stop-soft:#2e1b16;
+    --plan:#8b96a1;
+    --plan-soft:#20262d;
+    --hero-bg:#0a0d11;
+    --hero-line:#242b33;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1319;
+  --surface:#161b21;
+  --surface-2:#1e242c;
+  --line:#2a323b;
+  --line-strong:#3a444f;
+  --ink:#e5eaef;
+  --ink-2:#aeb9c4;
+  --ink-3:#7b8792;
+  --accent:#d99a3e;
+  --accent-hi:#e8b263;
+  --accent-soft:#33280f;
+  --fiber:#4fb3b8;
+  --fiber-soft:#122b2c;
+  --ok:#5db47f;
+  --ok-soft:#14291d;
+  --warn:#d3a24a;
+  --warn-soft:#2c2413;
+  --stop:#d1745e;
+  --stop-soft:#2e1b16;
+  --plan:#8b96a1;
+  --plan-soft:#20262d;
+  --hero-bg:#0a0d11;
+  --hero-line:#242b33;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:17px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent-hi);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent)}
+a:hover{border-bottom-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+/* ---------- masthead ---------- */
+.hero{background:var(--hero-bg);color:var(--hero-ink);border-bottom:1px solid var(--hero-line)}
+.hero-in{max-width:1120px;margin:0 auto;padding:52px 32px 0}
+.eyebrow{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--hero-accent);margin:0 0 20px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;
+}
+.eyebrow span:not(:first-child){color:var(--hero-ink-2)}
+h1{
+  font-family:var(--sans);font-weight:700;font-size:clamp(2.3rem,5.4vw,4rem);
+  line-height:1.02;letter-spacing:-.025em;margin:0;text-wrap:balance;color:var(--hero-ink);
+}
+h1 em{font-style:normal;color:var(--hero-accent)}
+.hero-sub{
+  max-width:60ch;margin:22px 0 0;color:var(--hero-ink-2);font-size:1.06rem;line-height:1.6;
+}
+.hero-sub strong{color:var(--hero-ink);font-weight:600}
+.signature{
+  margin:30px 0 0;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline;
+  font-family:var(--mono);font-size:12.5px;color:var(--hero-ink-2);
+}
+.signature b{color:var(--hero-ink);font-weight:600;letter-spacing:.02em}
+
+.kpis{
+  margin:44px 0 0;display:grid;gap:1px;background:var(--hero-line);
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  border:1px solid var(--hero-line);border-bottom:none;
+}
+.kpi{background:var(--hero-bg);padding:18px 18px 20px}
+.kpi dt{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--hero-ink-2);margin:0 0 8px;
+}
+.kpi dd{
+  margin:0;font-family:var(--sans);font-weight:600;font-size:1.5rem;letter-spacing:-.02em;
+  color:var(--hero-ink);font-variant-numeric:tabular-nums;
+}
+.kpi dd small{font-size:.62em;font-weight:500;color:var(--hero-ink-2);letter-spacing:0}
+
+/* ---------- shell ---------- */
+.shell{max-width:1120px;margin:0 auto;padding:0 32px 96px;display:grid;grid-template-columns:216px 1fr;gap:52px}
+nav.toc{position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;padding:38px 0 32px}
+.toc-label{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-3);margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line);
+}
+.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1px}
+.toc a{
+  display:grid;grid-template-columns:26px 1fr;gap:6px;align-items:baseline;
+  font-family:var(--sans);font-size:13.2px;line-height:1.35;color:var(--ink-3);
+  padding:7px 8px 7px 0;border:none;border-left:2px solid transparent;padding-left:10px;
+}
+.toc a b{font-family:var(--mono);font-size:10.5px;font-weight:500;color:var(--ink-3)}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);border-left-color:var(--accent);font-weight:600}
+.toc a.on b{color:var(--accent)}
+
+main{padding:38px 0 0;min-width:0}
+section{padding:0 0 14px;scroll-margin-top:24px}
+section+section{margin-top:54px;padding-top:54px;border-top:1px solid var(--line)}
+h2{
+  font-family:var(--sans);font-weight:700;font-size:1.62rem;letter-spacing:-.02em;line-height:1.16;
+  margin:0 0 6px;text-wrap:balance;
+}
+.sec-num{
+  font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent);display:block;margin:0 0 10px;
+}
+h3{
+  font-family:var(--sans);font-weight:600;font-size:1.06rem;letter-spacing:-.005em;
+  margin:36px 0 10px;color:var(--ink);
+}
+h4{font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-3);margin:26px 0 10px}
+p{margin:0 0 15px;max-width:74ch}
+.lede{font-size:1.1rem;color:var(--ink-2);max-width:66ch;margin-bottom:22px}
+ul,ol.body{margin:0 0 16px;padding-left:20px;max-width:70ch}
+li{margin:0 0 7px}
+code,kbd{font-family:var(--mono);font-size:.85em;background:var(--surface-2);padding:1px 5px;border-radius:3px;color:var(--ink)}
+strong{font-weight:600}
+
+/* ---------- tables ---------- */
+.tw{overflow-x:auto;margin:0 0 18px;border:1px solid var(--line);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:13.6px;line-height:1.45}
+th,td{text-align:left;padding:9px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{
+  font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);background:var(--surface-2);white-space:nowrap;border-bottom:1px solid var(--line-strong);
+}
+tbody tr:last-child td{border-bottom:none}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+td.m,th.m{font-family:var(--mono);font-size:12.4px;white-space:nowrap}
+caption{caption-side:bottom;text-align:left;padding:9px 13px;font-family:var(--sans);font-size:12.2px;color:var(--ink-3);border-top:1px solid var(--line);background:var(--surface-2)}
+
+/* ---------- chips ---------- */
+.chip{
+  display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.07em;
+  text-transform:uppercase;padding:2.5px 7px;border-radius:2px;white-space:nowrap;
+}
+.c-ok{background:var(--ok-soft);color:var(--ok)}
+.c-warn{background:var(--warn-soft);color:var(--warn)}
+.c-plan{background:var(--plan-soft);color:var(--plan)}
+.c-stop{background:var(--stop-soft);color:var(--stop)}
+.c-acc{background:var(--accent-soft);color:var(--accent-hi)}
+
+/* ---------- figure / diagram ---------- */
+figure{margin:26px 0 24px;border:1px solid var(--line);background:var(--surface)}
+figure .fw{overflow-x:auto;padding:22px 20px}
+figure svg{display:block;min-width:760px;width:100%;height:auto}
+figcaption{
+  padding:10px 16px;border-top:1px solid var(--line);background:var(--surface-2);
+  font-family:var(--sans);font-size:12.2px;color:var(--ink-3);
+}
+.svg-box{fill:var(--surface);stroke:var(--line-strong)}
+.svg-box-2{fill:var(--surface-2);stroke:var(--line-strong)}
+.svg-t{fill:var(--ink);font-family:"Archivo",sans-serif;font-size:12.5px;font-weight:600}
+.svg-s{fill:var(--ink-3);font-family:"IBM Plex Mono",monospace;font-size:9.5px}
+.svg-m{fill:var(--ink-2);font-family:"IBM Plex Mono",monospace;font-size:10.5px}
+.svg-l{stroke:var(--line-strong);stroke-width:1.4;fill:none}
+.svg-l-acc{stroke:var(--accent);stroke-width:1.6;fill:none}
+.svg-l-fib{stroke:var(--fiber);stroke-width:1.6;fill:none;stroke-dasharray:5 3}
+.svg-l-vpn{stroke:var(--fiber);stroke-width:1.4;fill:none;stroke-dasharray:3 3}
+.svg-acc{fill:var(--accent);font-family:"IBM Plex Mono",monospace;font-size:10px;font-weight:500}
+.svg-fib{fill:var(--fiber);font-family:"IBM Plex Mono",monospace;font-size:10px;font-weight:500}
+.svg-cam{fill:var(--stop-soft);stroke:var(--stop)}
+
+/* ---------- flow matrix ---------- */
+.matrix table{font-family:var(--mono);font-size:12px}
+.matrix td{text-align:center;padding:7px 6px;border-right:1px solid var(--line)}
+.matrix td:first-child{text-align:left;font-weight:600;white-space:nowrap;background:var(--surface-2)}
+.matrix th{text-align:center;padding:8px 6px;border-right:1px solid var(--line)}
+.matrix th:first-child{text-align:left}
+.dot{display:inline-block;width:15px;height:15px;line-height:15px;border-radius:2px;font-size:10px;font-weight:700}
+.d-y{background:var(--ok-soft);color:var(--ok)}
+.d-r{background:var(--warn-soft);color:var(--warn)}
+.d-n{background:var(--stop-soft);color:var(--stop)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 18px;font-family:var(--sans);font-size:12.6px;color:var(--ink-2)}
+.legend span{display:flex;align-items:center;gap:7px}
+
+/* ---------- callouts ---------- */
+.note{
+  border-left:3px solid var(--accent);background:var(--surface);padding:14px 18px;margin:22px 0;
+  max-width:70ch;font-size:15.6px;color:var(--ink-2);
+}
+.note b{color:var(--ink)}
+.note.fib{border-left-color:var(--fiber)}
+.note.stop{border-left-color:var(--stop)}
+
+/* ---------- cards ---------- */
+.grid{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin:20px 0 22px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.card{background:var(--surface);padding:16px 18px}
+.card h5{
+  font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--accent);margin:0 0 8px;
+}
+.card p{font-size:14.6px;margin:0;color:var(--ink-2);line-height:1.55;max-width:none}
+.card .big{font-family:var(--sans);font-weight:700;font-size:1.4rem;color:var(--ink);letter-spacing:-.02em;display:block;margin-bottom:4px;font-variant-numeric:tabular-nums}
+
+/* ---------- milestones ---------- */
+.ms{list-style:none;margin:22px 0;padding:0;border:1px solid var(--line);background:var(--surface)}
+.ms li{
+  display:grid;grid-template-columns:58px 1fr auto;gap:14px;align-items:baseline;margin:0;
+  padding:12px 16px;border-bottom:1px solid var(--line);
+}
+.ms li:last-child{border-bottom:none}
+.ms .j{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent)}
+.ms .t{font-family:var(--sans);font-size:14.4px;color:var(--ink)}
+.ms .t small{display:block;color:var(--ink-3);font-size:12.6px;line-height:1.45;margin-top:2px}
+
+/* ---------- skills ---------- */
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 22px}
+.tags span{
+  font-family:var(--mono);font-size:11.5px;padding:4px 9px;border:1px solid var(--line-strong);
+  color:var(--ink-2);background:var(--surface);border-radius:2px;
+}
+
+.contact{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin:22px 0;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.contact div{background:var(--surface);padding:16px 18px}
+.contact dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:0 0 7px}
+.contact dd{margin:0;font-family:var(--sans);font-size:15px;color:var(--ink)}
+.contact dd a{font-family:var(--mono);font-size:13.5px}
+footer{
+  border-top:1px solid var(--line);margin-top:60px;padding:26px 0 0;
+  font-family:var(--sans);font-size:13px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:10px 26px;
+}
+
+@media (max-width:940px){
+  .shell{grid-template-columns:1fr;gap:0;padding:0 22px 70px}
+  nav.toc{position:static;max-height:none;padding:26px 0 0;border-bottom:1px solid var(--line)}
+  .toc ol{flex-direction:row;flex-wrap:wrap;gap:4px 6px;padding-bottom:20px}
+  .toc a{border-left:none;border:1px solid var(--line);padding:5px 9px;grid-template-columns:auto auto;gap:5px}
+  .toc a.on{border-color:var(--accent)}
+  .hero-in{padding:38px 22px 0}
+  body{font-size:16.4px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<header class="hero">
+  <div class="hero-in">
+    <p class="eyebrow">
+      <span>Dossier d'architecture technique</span>
+      <span>DAT-001 · v1.4</span>
+      <span>Août 2026</span>
+    </p>
+    <h1>Infrastructure <em>10.42</em><br>segmentée, virtualisée, sauvegardée.</h1>
+    <p class="hero-sub">
+      Conception et déploiement d'une infrastructure complète — pare-feu, hyperviseur, six réseaux
+      isolés, vidéosurveillance locale, domotique et stratégie de sauvegarde 3-2-1 — construite avec
+      <strong>les exigences d'un environnement de production</strong>, sur du matériel de récupération
+      et un budget contraint. Chaque compromis est mesuré, documenté et justifié.
+    </p>
+    <p class="signature">
+      <b>Anthony Gaspari</b>
+      <span>Technicien supérieur systèmes &amp; réseaux — BTS TSSR</span>
+    </p>
+    <dl class="kpis">
+      <div class="kpi"><dt>Réseaux segmentés</dt><dd>6 <small>VLAN 802.1Q</small></dd></div>
+      <div class="kpi"><dt>Machines physiques</dt><dd>3 <small>+ 12 services</small></dd></div>
+      <div class="kpi"><dt>Flux entrants WAN</dt><dd>1 <small>WireGuard</small></dd></div>
+      <div class="kpi"><dt>Objectif RPO / RTO</dt><dd>24 h <small>/ 4 h</small></dd></div>
+      <div class="kpi"><dt>Coût d'exploitation</dt><dd>307 <small>€ / an</small></dd></div>
+    </dl>
+  </div>
+</header>
+
+<div class="shell">
+
+<nav class="toc" aria-label="Sommaire">
+  <p class="toc-label">Sommaire</p>
+  <ol>
+    <li><a href="#s1"><b>01</b>Synthèse</a></li>
+    <li><a href="#s2"><b>02</b>Contexte &amp; contraintes</a></li>
+    <li><a href="#s3"><b>03</b>Architecture réseau</a></li>
+    <li><a href="#s4"><b>04</b>Matrice de flux</a></li>
+    <li><a href="#s5"><b>05</b>Socle de virtualisation</a></li>
+    <li><a href="#s6"><b>06</b>Catalogue de services</a></li>
+    <li><a href="#s7"><b>07</b>Vidéosurveillance</a></li>
+    <li><a href="#s8"><b>08</b>Sauvegarde &amp; reprise</a></li>
+    <li><a href="#s9"><b>09</b>Sécurité &amp; conformité</a></li>
+    <li><a href="#s10"><b>10</b>Exploitation</a></li>
+    <li><a href="#s11"><b>11</b>Arbitrages assumés</a></li>
+    <li><a href="#s12"><b>12</b>Avancement</a></li>
+    <li><a href="#s13"><b>13</b>Compétences</a></li>
+    <li><a href="#s14"><b>14</b>Contact</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<!-- ============ 01 ============ -->
+<section id="s1">
+  <span class="sec-num">§ 01 — Synthèse</span>
+  <h2>Ce que ce projet démontre</h2>
+  <p class="lede">
+    Une infrastructure domestique traitée comme un système d'information d'entreprise :
+    architecture formalisée avant le premier câble, sécurité par défaut, sauvegardes vérifiées
+    avant mise en production, et documentation continue.
+  </p>
+
+  <p>
+    Le projet part d'un constat simple : un réseau domestique classique est un unique domaine de
+    diffusion où une caméra IP à firmware opaque, un ordinateur portable et un serveur de fichiers se parlent
+    librement et sortent tous sur Internet sans contrôle. L'objectif était de reconstruire ce réseau
+    selon les principes appliqués en production — <strong>segmentation, moindre privilège,
+    journalisation, sauvegarde testée</strong> — sur du matériel de récupération, dans un environnement non dédié,
+    derrière une ligne opérateur en CG-NAT.
+  </p>
+
+  <div class="grid g3">
+    <div class="card">
+      <h5>Réseau</h5>
+      <p><span class="big">6 VLAN</span>Pare-feu pfSense en coupure, plan d'adressage <code>10.42.0.0/16</code>, matrice de flux en liste blanche, DNS forcé par redirection transparente.</p>
+    </div>
+    <div class="card">
+      <h5>Virtualisation</h5>
+      <p><span class="big">12 services</span>Proxmox VE sur ZFS, GPU en passage direct (IOMMU), séparation VM / conteneurs selon le besoin d'isolation.</p>
+    </div>
+    <div class="card">
+      <h5>Données</h5>
+      <p><span class="big">3-2-1</span>Trois copies, deux supports, une hors site. Aucune donnée de production avant qu'une restauration ait été testée.</p>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>Positionnement de ce document.</b> Il s'agit d'un dossier d'architecture technique :
+    la cible est intégralement spécifiée, et l'état de déploiement réel de chaque lot est indiqué
+    sans ambiguïté au <a href="#s12">§ 12</a>. Les limites liées au budget font l'objet d'une section
+    dédiée (<a href="#s11">§ 11</a>) plutôt que d'être passées sous silence — c'est ce qu'on attend
+    d'un dossier d'architecture en entreprise.
+  </div>
+
+  <div class="note fib">
+    <b>Version publique anonymisée.</b> Publier la documentation d'une infrastructure est en soi une
+    exposition : un dossier trop précis devient une carte pour qui cherche un point d'entrée.
+    Cette version a donc été expurgée — identité, localisation et description du site, marques des
+    équipements terminaux, numéros de version exacts, adresses unitaires des hôtes et numéro du port
+    VPN. Les principes d'architecture, les arbitrages et les chiffres de dimensionnement sont
+    conservés intégralement : c'est eux qui portent la démonstration. <b>Le tri entre ce qui se
+    publie et ce qui ne se publie pas fait partie du travail documentaire.</b>
+  </div>
+</section>
+
+<!-- ============ 02 ============ -->
+<section id="s2">
+  <span class="sec-num">§ 02 — Contexte &amp; contraintes</span>
+  <h2>Un cahier des charges réel, pas un laboratoire</h2>
+  <p>
+    Les contraintes ci-dessous ne sont pas des hypothèses d'exercice : elles ont dicté la quasi-totalité
+    des choix techniques, du modèle de switch au type de VPN.
+  </p>
+
+  <div class="tw">
+    <table>
+      <caption>Contraintes structurantes et arbitrages induits</caption>
+      <thead><tr><th>Contrainte</th><th>Nature</th><th>Conséquence sur l'architecture</th></tr></thead>
+      <tbody>
+        <tr><td>Aucun local technique dédié</td><td>Environnement</td><td>Contrainte de bruit forte : matériel sans ventilateur privilégié. Le switch cœur a été sélectionné sur un critère de bruit mesuré (0 dBA) avant tout critère de performance.</td></tr>
+        <tr><td>Ligne opérateur en CG-NAT</td><td>Opérateur</td><td>Aucun flux entrant IPv4 possible. Le VPN repose sur le préfixe IPv6 délégué ; un relais externe est prévu en repli.</td></tr>
+        <tr><td>Mode pont indisponible sur la box</td><td>Opérateur</td><td>Fonctionnement en routeur cascade avec double NAT. Documenté comme dette technique à résorber.</td></tr>
+        <tr><td>Réseau électrique instable</td><td>Environnement</td><td>Onduleur <em>line-interactive</em> requis — la régulation de tension prime sur l'autonomie. Un compteur SMART d'arrêts non propres a servi de justification chiffrée.</td></tr>
+        <tr><td>Utilisateurs non techniques</td><td>Disponibilité</td><td>L'accès Internet ne doit jamais dépendre du redémarrage d'un serveur. Le pare-feu est une machine physique dédiée, hors hyperviseur.</td></tr>
+        <tr><td>Budget contraint</td><td>Financier</td><td>Matériel de récupération en phase de validation, qualification SMART systématique avant mise en service, dimensionnement définitif reporté après mesures réelles.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Pourquoi le pare-feu n'est pas virtualisé</h3>
+  <p>
+    Héberger pfSense sur l'hyperviseur aurait économisé une machine. C'est un anti-pattern en
+    production : toute opération de maintenance sur l'hyperviseur — mise à jour, redémarrage, incident
+    de stockage — coupe l'accès Internet des utilisateurs et, accessoirement, l'accès distant qui permettrait
+    de réparer. Le pare-feu est donc une machine physique séparée, avec sa configuration exportée
+    et une procédure de remise en service documentée.
+  </p>
+</section>
+
+<!-- ============ 03 ============ -->
+<section id="s3">
+  <span class="sec-num">§ 03 — Architecture réseau</span>
+  <h2>Segmentation en six domaines de confiance</h2>
+  <p>
+    Le plan d'adressage utilise <code>10.42.0.0/16</code> avec une règle de lecture immédiate :
+    <strong>le troisième octet est le numéro de VLAN</strong>. Une adresse suffit à identifier le
+    domaine de confiance de la machine, sans consulter la documentation — un détail qui compte à
+    3 h du matin devant des journaux.
+  </p>
+
+  <figure>
+    <div class="fw">
+      <svg viewBox="0 0 900 584" role="img" aria-label="Schéma de l'architecture réseau segmentée en six VLAN">
+        <rect class="svg-box-2" x="352" y="8" width="196" height="30" rx="2"/>
+        <text class="svg-t" x="450" y="28" text-anchor="middle">Internet</text>
+
+        <line class="svg-l" x1="450" y1="38" x2="450" y2="60"/>
+        <rect class="svg-box-2" x="352" y="60" width="196" height="40" rx="2"/>
+        <text class="svg-t" x="450" y="78" text-anchor="middle">Box opérateur</text>
+        <text class="svg-s" x="450" y="92" text-anchor="middle">CG-NAT · double NAT · IPv6</text>
+
+        <line class="svg-l" x1="450" y1="100" x2="450" y2="124"/>
+        <path class="svg-l-vpn" d="M624 82 L624 148 L578 148"/>
+        <text class="svg-fib" x="632" y="68">WireGuard</text>
+        <text class="svg-fib" x="632" y="80">UDP · IPv6</text>
+        <text class="svg-fib" x="632" y="92">seul flux entrant</text>
+
+        <rect class="svg-box" x="322" y="124" width="256" height="48" rx="2" stroke-width="2"/>
+        <text class="svg-t" x="450" y="145" text-anchor="middle">fw01 — pfSense</text>
+        <text class="svg-s" x="450" y="160" text-anchor="middle">Intel i350-T4 · routage inter-VLAN · DHCP</text>
+
+        <line class="svg-l-acc" x1="450" y1="172" x2="450" y2="200"/>
+        <text class="svg-acc" x="458" y="190">trunk 802.1Q</text>
+
+        <rect class="svg-box" x="322" y="200" width="256" height="42" rx="2"/>
+        <text class="svg-t" x="450" y="219" text-anchor="middle">swc01 — switch cœur managé</text>
+        <text class="svg-s" x="450" y="233" text-anchor="middle">24 ports · SNMP · ACL · inspection ARP</text>
+
+        <line class="svg-l-acc" x1="450" y1="242" x2="450" y2="268"/>
+        <line class="svg-l-acc" x1="85" y1="268" x2="815" y2="268"/>
+        <g>
+          <line class="svg-l-acc" x1="85" y1="268" x2="85" y2="292"/>
+          <rect class="svg-box" x="18" y="292" width="134" height="96" rx="2"/>
+          <text class="svg-acc" x="30" y="310">VLAN 10</text>
+          <text class="svg-t" x="30" y="326">Administration</text>
+          <text class="svg-m" x="30" y="342">10.42.10.0/24</text>
+          <text class="svg-s" x="30" y="358">fw01 · hyp01 · bck01</text>
+          <text class="svg-s" x="30" y="371">swc01 · apw01</text>
+        </g>
+        <g>
+          <line class="svg-l-acc" x1="231" y1="268" x2="231" y2="292"/>
+          <rect class="svg-box" x="164" y="292" width="134" height="96" rx="2"/>
+          <text class="svg-acc" x="176" y="310">VLAN 20</text>
+          <text class="svg-t" x="176" y="326">Serveurs</text>
+          <text class="svg-m" x="176" y="342">10.42.20.0/24</text>
+          <text class="svg-s" x="176" y="358">12 VM et conteneurs</text>
+          <text class="svg-s" x="176" y="371">hébergés sur hyp01</text>
+        </g>
+        <g>
+          <line class="svg-l-acc" x1="377" y1="268" x2="377" y2="292"/>
+          <rect class="svg-box" x="310" y="292" width="134" height="96" rx="2"/>
+          <text class="svg-acc" x="322" y="310">VLAN 30</text>
+          <text class="svg-t" x="322" y="326">Postes</text>
+          <text class="svg-m" x="322" y="342">10.42.30.0/24</text>
+          <text class="svg-s" x="322" y="358">ordinateurs · TV</text>
+          <text class="svg-s" x="322" y="371">téléphones</text>
+        </g>
+        <g>
+          <line class="svg-l-acc" x1="523" y1="268" x2="523" y2="292"/>
+          <rect class="svg-box" x="456" y="292" width="134" height="96" rx="2"/>
+          <text class="svg-acc" x="468" y="310">VLAN 40</text>
+          <text class="svg-t" x="468" y="326">Objets</text>
+          <text class="svg-m" x="468" y="342">10.42.40.0/24</text>
+          <text class="svg-s" x="468" y="358">capteurs · sondes</text>
+          <text class="svg-s" x="468" y="371">assistants vocaux</text>
+        </g>
+        <g>
+          <line class="svg-l-acc" x1="669" y1="268" x2="669" y2="292"/>
+          <rect class="svg-cam" x="602" y="292" width="134" height="96" rx="2" stroke-width="1.6"/>
+          <text class="svg-acc" x="614" y="310">VLAN 50</text>
+          <text class="svg-t" x="614" y="326">Caméras</text>
+          <text class="svg-m" x="614" y="342">10.42.50.0/24</text>
+          <text class="svg-s" x="614" y="358">isolé — aucun flux</text>
+          <text class="svg-s" x="614" y="371">sortant autorisé</text>
+        </g>
+        <g>
+          <line class="svg-l-acc" x1="815" y1="268" x2="815" y2="292"/>
+          <rect class="svg-box" x="748" y="292" width="134" height="96" rx="2"/>
+          <text class="svg-acc" x="760" y="310">VLAN 60</text>
+          <text class="svg-t" x="760" y="326">Invités</text>
+          <text class="svg-m" x="760" y="342">10.42.60.0/24</text>
+          <text class="svg-s" x="760" y="358">Internet uniquement</text>
+          <text class="svg-s" x="760" y="371">isolation client</text>
+        </g>
+        <line class="svg-l" x1="231" y1="388" x2="231" y2="414"/>
+        <rect class="svg-box-2" x="151" y="414" width="160" height="62" rx="2"/>
+        <text class="svg-t" x="163" y="432">hyp01 — Proxmox VE</text>
+        <text class="svg-s" x="163" y="447">Xeon E5-2650 v3 · 32 Go</text>
+        <text class="svg-s" x="163" y="460">ZFS · GTX 1050 Ti (VFIO)</text>
+
+        <line class="svg-l-fib" x1="669" y1="388" x2="669" y2="414"/>
+        <text class="svg-fib" x="679" y="404">fibre OS2 · ~50 m</text>
+        <rect class="svg-box-2" x="589" y="414" width="160" height="62" rx="2"/>
+        <text class="svg-t" x="601" y="432">swp01 — switch PoE</text>
+        <text class="svg-s" x="601" y="447">baie 6U déportée</text>
+        <text class="svg-s" x="601" y="460">liaison SFP · 2 brins</text>
+
+        <line class="svg-l" x1="669" y1="476" x2="669" y2="500"/>
+        <rect class="svg-cam" x="589" y="500" width="160" height="44" rx="2"/>
+        <text class="svg-t" x="601" y="518">cam01 → cam08</text>
+        <text class="svg-s" x="601" y="533">Cat6 extérieur · PoE</text>
+
+        <line class="svg-l-acc" x1="18" y1="524" x2="54" y2="524"/>
+        <text class="svg-s" x="62" y="528">cuivre 802.1Q</text>
+        <line class="svg-l-fib" x1="18" y1="544" x2="54" y2="544"/>
+        <text class="svg-s" x="62" y="548">fibre monomode</text>
+        <line class="svg-l-vpn" x1="18" y1="564" x2="54" y2="564"/>
+        <text class="svg-s" x="62" y="568">tunnel chiffré</text>
+      </svg>
+    </div>
+    <figcaption>Fig. 1 — Topologie physique et logique. Le pare-feu est le seul point de routage entre domaines : aucun flux inter-VLAN ne peut contourner sa politique.</figcaption>
+  </figure>
+
+  <h3>Plan d'adressage</h3>
+  <div class="tw">
+    <table>
+      <caption>Six VLAN, un domaine de confiance par usage. Le troisième octet reprend l'identifiant 802.1Q.</caption>
+      <thead><tr><th class="m">ID</th><th>Nom</th><th class="m">Sous-réseau</th><th>Contenu</th><th>Sortie Internet</th></tr></thead>
+      <tbody>
+        <tr><td class="m">10</td><td>Administration</td><td class="m">10.42.10.0/24</td><td>fw01, hyp01, bck01, switch, borne Wi-Fi</td><td><span class="chip c-warn">Restreinte</span></td></tr>
+        <tr><td class="m">20</td><td>Serveurs</td><td class="m">10.42.20.0/24</td><td>VM et conteneurs applicatifs</td><td><span class="chip c-warn">Liste blanche</span></td></tr>
+        <tr><td class="m">30</td><td>Postes</td><td class="m">10.42.30.0/24</td><td>Ordinateurs, téléphones, téléviseurs</td><td><span class="chip c-ok">Autorisée</span></td></tr>
+        <tr><td class="m">40</td><td>Objets connectés</td><td class="m">10.42.40.0/24</td><td>Capteurs, sondes, assistants vocaux</td><td><span class="chip c-stop">Bloquée</span></td></tr>
+        <tr><td class="m">50</td><td>Caméras</td><td class="m">10.42.50.0/24</td><td>cam01 à cam08</td><td><span class="chip c-stop">Bloquée</span></td></tr>
+        <tr><td class="m">60</td><td>Invités</td><td class="m">10.42.60.0/24</td><td>Équipements tiers, visiteurs</td><td><span class="chip c-ok">Autorisée</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Nommage</h3>
+  <p>
+    Format <code>&lt;rôle&gt;&lt;numéro&gt;.internal</code> — <code>hyp01</code>, <code>fw01</code>,
+    <code>bck01</code>, <code>swc01</code>, <code>swp01</code>, <code>apw01</code>,
+    <code>cam01</code>…<code>cam08</code>, <code>dom01</code>, <code>vms01</code>, <code>cld01</code>.
+    Le domaine <code>.internal</code> est réservé par l'ICANN pour les réseaux privés : contrairement
+    à <code>.local</code>, il n'entre pas en conflit avec la découverte mDNS massivement utilisée par
+    les équipements domotiques. Les comptes d'administration suivent le format
+    <code>adm-&lt;initiales&gt;</code>, distinct des comptes de service.
+  </p>
+</section>
+
+<!-- ============ 04 ============ -->
+<section id="s4">
+  <span class="sec-num">§ 04 — Matrice de flux</span>
+  <h2>Politique en liste blanche, refus par défaut</h2>
+  <p>
+    Le pare-feu applique un <em>deny all</em> implicite : chaque autorisation est une règle explicite,
+    nommée et journalisée. La matrice ci-dessous est la traduction directe de la politique de filtrage.
+  </p>
+
+  <div class="legend">
+    <span><i class="dot d-y">●</i> Autorisé</span>
+    <span><i class="dot d-r">◐</i> Restreint — ports et machines nommés</span>
+    <span><i class="dot d-n">✕</i> Bloqué</span>
+  </div>
+
+  <div class="tw matrix">
+    <table>
+      <caption>Lecture ligne → colonne. Le VLAN 50 (caméras) est en isolation totale : sa seule ligne autorisée est la synchronisation horaire vers le pare-feu.</caption>
+      <thead>
+        <tr>
+          <th>Source ↓ / Dest. →</th>
+          <th>10 Admin</th><th>20 Serveurs</th><th>30 Postes</th><th>40 Objets</th><th>50 Caméras</th><th>60 Invités</th><th>Internet</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>10 · Administration</td>
+          <td>—</td><td><i class="dot d-y">●</i></td><td><i class="dot d-n">✕</i></td><td><i class="dot d-r">◐</i></td><td><i class="dot d-r">◐</i></td><td><i class="dot d-n">✕</i></td><td><i class="dot d-r">◐</i></td></tr>
+        <tr><td>20 · Serveurs</td>
+          <td><i class="dot d-r">◐</i></td><td>—</td><td><i class="dot d-n">✕</i></td><td><i class="dot d-r">◐</i></td><td><i class="dot d-r">◐</i></td><td><i class="dot d-n">✕</i></td><td><i class="dot d-r">◐</i></td></tr>
+        <tr><td>30 · Postes</td>
+          <td><i class="dot d-n">✕</i></td><td><i class="dot d-r">◐</i></td><td>—</td><td><i class="dot d-r">◐</i></td><td><i class="dot d-n">✕</i></td><td><i class="dot d-n">✕</i></td><td><i class="dot d-y">●</i></td></tr>
+        <tr><td>40 · Objets connectés</td>
+          <td><i class="dot d-n">✕</i></td><td><i class="dot d-r">◐</i></td><td><i class="dot d-n">✕</i></td><td>—</td><td><i class="dot d-n">✕</i></td><td><i class="dot d-n">✕</i></td><td><i class="dot d-n">✕</i></td></tr>
+        <tr><td>50 · Caméras</td>
+          <td><i class="dot d-r">◐</i></td><td><i class="dot d-n">✕</i></td><td><i class="dot d-n">✕</i></td><td><i class="dot d-n">✕</i></td><td>—</td><td><i class="dot d-n">✕</i></td><td><i class="dot d-n">✕</i></td></tr>
+        <tr><td>60 · Invités</td>
+          <td><i class="dot d-n">✕</i></td><td><i class="dot d-n">✕</i></td><td><i class="dot d-n">✕</i></td><td><i class="dot d-n">✕</i></td><td><i class="dot d-n">✕</i></td><td>—</td><td><i class="dot d-y">●</i></td></tr>
+        <tr><td>Internet</td>
+          <td><i class="dot d-r">◐</i></td><td><i class="dot d-n">✕</i></td><td><i class="dot d-n">✕</i></td><td><i class="dot d-n">✕</i></td><td><i class="dot d-n">✕</i></td><td><i class="dot d-n">✕</i></td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Détail des autorisations restreintes</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Flux</th><th class="m">Protocole / port</th><th>Justification</th></tr></thead>
+      <tbody>
+        <tr><td>Poste d'administration → VLAN 10</td><td class="m">TCP 22, 443, 8006</td><td>Administration de l'hyperviseur, du pare-feu et du switch. Source restreinte à une adresse réservée, sessions journalisées.</td></tr>
+        <tr><td>vms01 → VLAN 50</td><td class="m">TCP 554, 80, UDP 3702</td><td>Seule machine autorisée à joindre les caméras : flux RTSP et découverte ONVIF. Aucune autre source du VLAN 20 n'y accède.</td></tr>
+        <tr><td>VLAN 50 → fw01</td><td class="m">UDP 123</td><td>Synchronisation horaire — indispensable à l'horodatage des enregistrements. Unique flux sortant du réseau caméras.</td></tr>
+        <tr><td>VLAN 40 → mqt01</td><td class="m">TCP 1883 / 8883</td><td>Publication des capteurs vers le courtier MQTT. Les objets ne joignent aucune autre machine du VLAN 20.</td></tr>
+        <tr><td>VLAN 30 → rpx01</td><td class="m">TCP 443</td><td>Les services ne sont joignables que par le reverse proxy, en TLS, jamais en direct sur leur port applicatif.</td></tr>
+        <tr><td>VLAN 20 → Internet</td><td class="m">TCP 443, UDP 123</td><td>Liste blanche : dépôts de paquets, validation ACME DNS-01, horloge. Toute autre destination est refusée et journalisée.</td></tr>
+        <tr><td>Internet → fw01</td><td class="m">UDP · port non standard</td><td>WireGuard. Unique port ouvert de l'infrastructure. Le numéro de port réel n'est pas publié. Aucun service applicatif n'est exposé.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note stop">
+    <b>Conséquence assumée : les caméras ne remontent plus vers les serveurs du constructeur.</b>
+    L'application mobile du fabricant devient inopérante — c'est le résultat recherché. Ces caméras
+    établissent par défaut un tunnel sortant vers une infrastructure tierce hors Union européenne,
+    ce qui revient à confier un flux vidéo intérieur à un opérateur sur lequel on n'a aucun contrôle.
+    L'accès aux images se fait exclusivement via Frigate, en local ou à travers le VPN.
+  </div>
+
+  <h3>Résolution DNS</h3>
+  <p>
+    Tout le trafic DNS sortant est intercepté par une redirection transparente vers <code>dns01</code>.
+    Un équipement configuré en dur sur un résolveur public — pratique courante des objets connectés et
+    des téléviseurs — se retrouve malgré lui filtré. Les requêtes DoH connues sont bloquées au niveau
+    du pare-feu afin que le contournement ne soit pas trivial.
+  </p>
+</section>
+
+<!-- ============ 05 ============ -->
+<section id="s5">
+  <span class="sec-num">§ 05 — Socle de virtualisation</span>
+  <h2>Un hyperviseur durci avant le premier service</h2>
+  <p>
+    La règle appliquée : aucun service n'est déployé sur une machine qui n'a pas été qualifiée,
+    mise à jour et sécurisée. Le socle a fait l'objet d'un jalon complet et d'un procès-verbal
+    de recette avant toute création de machine virtuelle.
+  </p>
+
+  <h3>Inventaire matériel</h3>
+  <div class="tw">
+    <table>
+      <caption>Trois machines physiques. La séparation pare-feu / hyperviseur / sauvegarde est un principe non négociable.</caption>
+      <thead><tr><th class="m">Hôte</th><th>Rôle</th><th>Configuration</th><th>Système</th></tr></thead>
+      <tbody>
+        <tr><td class="m">hyp01</td><td>Hyperviseur</td><td>ASUS STRIX X99 · Xeon E5-2650 v3 (10c/20t) · 32 Go DDR4 · NVMe 256 Go · GTX 1050 Ti</td><td>Proxmox VE 9 sur ZFS</td></tr>
+        <tr><td class="m">fw01</td><td>Pare-feu</td><td>Core i5-3330 · 8 Go DDR3 · Intel i350-T4 (4 ports) + Realtek intégrée</td><td>pfSense CE sur ZFS</td></tr>
+        <tr><td class="m">bck01</td><td>Sauvegarde</td><td>Core i5-3330 · 8 Go DDR3 · disque système 250 Go + disque de données 1 To</td><td>Proxmox Backup Server</td></tr>
+        <tr><td class="m">swc01</td><td>Switch cœur</td><td>24 ports gigabit managé · 2 SFP · sans ventilateur · 802.1Q, SNMP, ACL, inspection ARP</td><td>Firmware constructeur</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Qualification des disques avant mise en service</h3>
+  <p>
+    Le stockage est intégralement composé de disques de récupération. Chacun a fait l'objet d'un
+    relevé SMART et d'un test de surface complet avant affectation. Les résultats sont conservés
+    comme référence : c'est la seule façon de distinguer plus tard une dérive d'un défaut préexistant.
+  </p>
+
+  <div class="tw">
+    <table>
+      <caption>Un disque n'est pas mis en service sur la foi de son âge, mais sur celle de ses compteurs. Tous les disques 1 To ont passé un test long sans erreur.</caption>
+      <thead><tr><th>Support</th><th class="m">Capacité</th><th class="m">Heures</th><th>Techno</th><th>Affectation</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td>NVMe A8P</td><td class="m">256 Go</td><td class="n m">4 364</td><td>NVMe sans cache DRAM</td><td>Système hyp01</td><td><span class="chip c-warn">Sous surveillance</span></td></tr>
+        <tr><td>WD10EZEX ×2</td><td class="m">2 × 1 To</td><td class="n m">22 613 / 17 526</td><td>CMR 7200 tr</td><td>Vidéosurveillance</td><td><span class="chip c-ok">Qualifié</span></td></tr>
+        <tr><td>WD10SPZX</td><td class="m">1 To</td><td class="n m">6 763</td><td>SMR 5400 tr</td><td>Dépôt de sauvegardes</td><td><span class="chip c-ok">Qualifié</span></td></tr>
+        <tr><td>Samsung ST1000LM024</td><td class="m">1 To</td><td class="n m">31 068</td><td>CMR 5400 tr</td><td>Stockage de fichiers</td><td><span class="chip c-ok">Qualifié</span></td></tr>
+        <tr><td>Hitachi 7K320 ×2</td><td class="m">2 × 250 Go</td><td class="n m">—</td><td>CMR 7200 tr</td><td>Systèmes fw01 et bck01</td><td><span class="chip c-ok">Qualifié</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    <b>Cas d'école — 1 185 arrêts non propres sur le disque système.</b>
+    Le compteur relevé au premier démarrage était anormal. Plutôt que de l'ignorer, il a été
+    contre-vérifié avec un second outil, puis validé empiriquement : un arrêt propre incrémente les
+    cycles d'alimentation sans faire bouger les arrêts non propres. Le compteur est donc fiable, et la
+    valeur héritée d'un usage antérieur — le disque avait été vendu comme neuf. Le disque est sain par
+    ailleurs (1 % d'usure, réserve à 100 %, zéro erreur d'intégrité) : il est conservé, mais placé sous
+    seuil de supervision. Si le compteur repart, c'est le disque qu'il faut remplacer, pas l'alimentation.
+  </div>
+
+  <h3>Choix d'installation et justifications</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Paramètre</th><th class="m">Valeur</th><th>Motif</th></tr></thead>
+      <tbody>
+        <tr><td>Système de fichiers</td><td class="m">ZFS</td><td>Somme de contrôle sur chaque bloc et instantanés. Sur mémoire non ECC, c'est le principal garde-fou contre la corruption silencieuse.</td></tr>
+        <tr><td>Alignement</td><td class="m">ashift=12</td><td>Alignement sur secteurs de 4 Ko. Un mauvais réglage ici n'est pas rattrapable sans réinstallation.</td></tr>
+        <tr><td>Compression</td><td class="m">lz4</td><td>Gain d'espace et d'E/S pour un coût processeur négligeable.</td></tr>
+        <tr><td>Surprovisionnement</td><td class="m">hdsize=225</td><td>10 % du NVMe laissés non partitionnés : réserve de blocs pour le nivellement d'usure.</td></tr>
+        <tr><td>Cache ZFS</td><td class="m">ARC 3200 Mo</td><td>Plafonné pour garantir la mémoire disponible aux machines virtuelles.</td></tr>
+        <tr><td>Passage direct GPU</td><td class="m">intel_iommu=on iommu=pt</td><td>La carte graphique et sa fonction audio occupent seules leur groupe IOMMU — affectation directe possible sans contournement.</td></tr>
+        <tr><td>Nom d'interface figé</td><td class="m">activé</td><td>L'ajout ultérieur d'une carte PCIe ne renomme pas les interfaces existantes et ne casse pas la configuration réseau.</td></tr>
+        <tr><td>Reprise après coupure</td><td class="m">Restore on AC = On</td><td>Redémarrage automatique du matériel après coupure secteur, sans intervention.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Organisation du stockage</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th class="m">Pool</th><th>Support</th><th class="m">Capacité</th><th>Usage</th><th>Sauvegardé</th></tr></thead>
+      <tbody>
+        <tr><td class="m">rpool</td><td>NVMe 256 Go</td><td class="m">212 Go</td><td>Hyperviseur et disques système des VM</td><td><span class="chip c-ok">Oui</span></td></tr>
+        <tr><td class="m">data-vms</td><td>2 × WD10EZEX agrégés</td><td class="m">1,76 To</td><td>Enregistrements vidéo</td><td><span class="chip c-plan">Exclu — volontaire</span></td></tr>
+        <tr><td class="m">data-cld</td><td>Samsung 1 To</td><td class="m">899 Go</td><td>Stockage de fichiers</td><td><span class="chip c-ok">Oui</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 06 ============ -->
+<section id="s6">
+  <span class="sec-num">§ 06 — Catalogue de services</span>
+  <h2>Douze services, un rôle chacun</h2>
+  <p>
+    Le découpage suit une règle simple : <strong>machine virtuelle lorsque l'isolation ou un accès
+    matériel direct est nécessaire, conteneur lorsque le service est léger et sans état.</strong>
+    Un service exposé à des flux non maîtrisés — vidéo entrante, reverse proxy — n'est jamais colocalisé
+    avec un service de confiance.
+  </p>
+
+  <div class="tw">
+    <table>
+      <caption>Aucun de ces services n'est publié sur Internet. L'accès distant passe exclusivement par le VPN.</caption>
+      <thead><tr><th class="m">Hôte</th><th>Service</th><th>Fonction</th><th>Type</th><th class="m">VLAN</th></tr></thead>
+      <tbody>
+        <tr><td class="m">dns01</td><td>Résolveur + filtrage</td><td>Résolution interne, blocage publicitaire et traçage, journalisation des requêtes</td><td>Conteneur</td><td class="m">20</td></tr>
+        <tr><td class="m">rpx01</td><td>Reverse proxy</td><td>Terminaison TLS, certificats via ACME DNS-01 — sans ouvrir le port 80</td><td>Conteneur</td><td class="m">20</td></tr>
+        <tr><td class="m">vms01</td><td>Frigate</td><td>Vidéosurveillance, détection par GPU en passage direct</td><td>VM</td><td class="m">20</td></tr>
+        <tr><td class="m">dom01</td><td>Home Assistant</td><td>Domotique, scénarios, pilotage local sans cloud</td><td>VM</td><td class="m">20</td></tr>
+        <tr><td class="m">mqt01</td><td>Mosquitto</td><td>Courtier MQTT, point de rendez-vous des capteurs</td><td>Conteneur</td><td class="m">20</td></tr>
+        <tr><td class="m">zig01</td><td>Zigbee2MQTT</td><td>Passerelle Zigbee, coordinateur USB en passage direct</td><td>Conteneur</td><td class="m">20</td></tr>
+        <tr><td class="m">cld01</td><td>Nextcloud</td><td>Stockage de fichiers et partage interne</td><td>VM</td><td class="m">20</td></tr>
+        <tr><td class="m">aut01</td><td>n8n</td><td>Automatisations, orchestration d'agents</td><td>VM</td><td class="m">20</td></tr>
+        <tr><td class="m">sup01</td><td>Zabbix</td><td>Supervision de l'ensemble — y compris pare-feu, switch, onduleur</td><td>VM</td><td class="m">20</td></tr>
+        <tr><td class="m">log01</td><td>Journalisation</td><td>Centralisation syslog, conservation et corrélation</td><td>VM</td><td class="m">20</td></tr>
+        <tr><td class="m">doc01</td><td>Wiki.js</td><td>Documentation d'exploitation, procédures, registre des changements</td><td>Conteneur</td><td class="m">20</td></tr>
+        <tr><td class="m">ia01</td><td>Ollama</td><td>Inférence locale — conditionné à l'acquisition d'un GPU adapté</td><td>VM</td><td class="m">20</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Authentification centralisée : écartée, et pourquoi</h3>
+  <p>
+    Un fournisseur d'identité unique a été étudié puis écarté. Avec deux administrateurs et aucun
+    service exposé, il ajouterait une dépendance critique — plus de fournisseur d'identité, plus
+    d'accès à rien — pour un gain marginal. La décision est datée et consignée : elle sera réexaminée
+    si le nombre d'utilisateurs ou de services publiés change. <em>Documenter un refus vaut autant que
+    documenter un déploiement.</em>
+  </p>
+</section>
+
+<!-- ============ 07 ============ -->
+<section id="s7">
+  <span class="sec-num">§ 07 — Vidéosurveillance</span>
+  <h2>Dimensionnement par le calcul, pas à l'estime</h2>
+  <p>
+    Le besoin est de huit caméras en enregistrement continu, avec un historique cible d'une semaine.
+    La volumétrie a été calculée avant l'achat du stockage, et le débit des caméras contraint en
+    conséquence.
+  </p>
+
+  <div class="grid g3">
+    <div class="card"><h5>Débit par caméra</h5><p><span class="big">2,5 Mbit/s</span>Flux principal H.265 plafonné. Sous-flux 640×480 dédié à la détection, pour ne pas saturer le GPU.</p></div>
+    <div class="card"><h5>Volume quotidien</h5><p><span class="big">216 Go/j</span>8 × 2,5 Mbit/s × 10,8. La constante 10,8 convertit un débit en Mbit/s en Go par 24 h.</p></div>
+    <div class="card"><h5>Rétention obtenue</h5><p><span class="big">8 jours</span>Sur 1,76 To utiles — marge conservée au-dessus de l'objectif de 6 jours.</p></div>
+  </div>
+
+  <h3>Décisions techniques</h3>
+  <ul>
+    <li><strong>Disques en passage direct à la VM</strong> — la charge vidéo est une écriture séquentielle permanente ; la faire transiter par la couche de virtualisation du stockage n'apporte rien et coûte des E/S.</li>
+    <li><strong>GPU en passage direct</strong> — le décodage matériel de huit flux H.265 est hors de portée du processeur seul. La détection d'objets s'appuie sur le sous-flux basse définition, pas sur le flux principal.</li>
+    <li><strong>Vidéo exclue des sauvegardes</strong> — décision explicite, pas un oubli. Sauvegarder 216 Go par jour d'images à durée de vie de huit jours n'a aucun sens économique. Le stockage vidéo est un tampon circulaire, pas une donnée de production.</li>
+    <li><strong>Caméras en réseau isolé</strong> — une caméra IP grand public est un équipement à firmware opaque, rarement mis à jour. Elle est traitée comme un actif non fiable placé dans un réseau qui ne peut joindre personne.</li>
+  </ul>
+
+  <div class="note fib">
+    <b>Cadre légal — CNIL.</b> Un dispositif de vidéosurveillance installé par un particulier à son
+    domicile relève de l'exception domestique du RGPD, à condition de ne filmer que sa propriété.
+    Le champ de vision des caméras extérieures est réglé pour exclure la voie publique et les
+    propriétés voisines ; le masquage de zones est activé lorsque le cadrage ne peut être ajusté
+    autrement. L'accès aux enregistrements est nominatif et journalisé.
+  </div>
+
+  <h3>Extension extérieure</h3>
+  <p>
+    L'étendue de la propriété impose une liaison déportée. Le choix retenu est une fibre monomode OS2
+    pré-connectorisée sur environ 50 m entre le bâtiment principal et un local intermédiaire, puis du cuivre Cat6
+    extérieur en PoE vers les caméras. La fibre supprime tout risque de différence de potentiel entre
+    deux bâtiments — un parafoudre ne protège pas contre ce que le cuivre transporte sur 50 m. Trois
+    fourreaux sont posés : fibre, électricité, et un fourreau vide de réserve, parce que rouvrir une
+    tranchée coûte plus cher que le fourreau.
+  </p>
+</section>
+
+<!-- ============ 08 ============ -->
+<section id="s8">
+  <span class="sec-num">§ 08 — Sauvegarde &amp; reprise</span>
+  <h2>Une sauvegarde non testée n'est pas une sauvegarde</h2>
+  <p>
+    La stratégie suit la règle 3-2-1 : trois copies des données, sur deux types de support,
+    dont une hors du domicile. Le serveur de sauvegarde est une machine physique distincte de
+    l'hyperviseur — une sauvegarde hébergée sur le système qu'elle protège ne protège de rien.
+  </p>
+
+  <div class="tw">
+    <table>
+      <caption>Sauvegarde incrémentale permanente avec déduplication : seuls les blocs modifiés transitent, la restauration reste ponctuelle sur n'importe quel instantané.</caption>
+      <thead><tr><th>Copie</th><th>Support</th><th>Localisation</th><th>Protège contre</th></tr></thead>
+      <tbody>
+        <tr><td class="m">1</td><td>Production sur hyp01 (ZFS)</td><td>Baie principale</td><td>Corruption de bloc, erreur applicative — via instantanés</td></tr>
+        <tr><td class="m">2</td><td>Dépôt PBS sur bck01</td><td>Machine physique séparée</td><td>Panne de l'hyperviseur, perte d'un pool</td></tr>
+        <tr><td class="m">3</td><td>Disque USB chiffré, hors ligne</td><td>Hors baie, déconnecté</td><td>Rançongiciel, effacement propagé, surtension</td></tr>
+        <tr><td class="m">4</td><td>Dépôt distant chiffré</td><td>Hors du domicile</td><td>Incendie, dégât des eaux, vol</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid g3">
+    <div class="card"><h5>RPO cible</h5><p><span class="big">24 h</span>Perte de données maximale acceptée. Une sauvegarde quotidienne planifiée hors des heures d'usage.</p></div>
+    <div class="card"><h5>RTO cible</h5><p><span class="big">4 h</span>Délai de remise en service visé, procédure de restauration écrite et chronométrée.</p></div>
+    <div class="card"><h5>Rétention</h5><p><span class="big">7 / 4 / 6</span>Sept quotidiennes, quatre hebdomadaires, six mensuelles.</p></div>
+  </div>
+
+  <div class="note">
+    <b>Règle de gouvernance appliquée au projet.</b> Aucune donnée de production n'est saisie dans un
+    service tant qu'une restauration complète n'a pas été réalisée et vérifiée. Concrètement, le jalon
+    sauvegarde précède le déploiement des applications — l'ordre inverse, pourtant le plus courant,
+    revient à découvrir que la sauvegarde ne fonctionne pas le jour où on en a besoin. Un test de
+    restauration est planifié trimestriellement et consigné.
+  </div>
+
+  <h3>Accès distant</h3>
+  <p>
+    Un seul point d'entrée : un tunnel WireGuard, en UDP, arrivant sur le pare-feu. Aucune interface
+    d'administration, aucun service applicatif n'est publié sur Internet. La ligne étant en CG-NAT,
+    aucun flux entrant IPv4 n'est possible : le tunnel s'appuie sur le préfixe IPv6 délégué par
+    l'opérateur, avec un relais sur serveur externe conservé comme solution de repli documentée.
+    Le VPN débouche dans un réseau restreint, pas au cœur de l'administration.
+  </p>
+</section>
+
+<!-- ============ 09 ============ -->
+<section id="s9">
+  <span class="sec-num">§ 09 — Sécurité &amp; conformité</span>
+  <h2>Durcissement systématique, référentiels explicites</h2>
+  <p>
+    Les mesures ci-dessous s'appuient sur le guide d'hygiène informatique et les recommandations
+    d'administration sécurisée de l'ANSSI, transposées à l'échelle d'une infrastructure domestique.
+  </p>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>Mesure</th><th>Mise en œuvre</th><th>Ce qu'elle empêche</th></tr></thead>
+      <tbody>
+        <tr><td>Comptes nominatifs</td><td>Un compte <code>adm-&lt;initiales&gt;</code> par administrateur. <code>root</code> réservé au dépannage console.</td><td>Des journaux anonymes dans lesquels aucune action n'est imputable.</td></tr>
+        <tr><td>Droits portés par groupe</td><td>Le rôle est attaché à un groupe, jamais à un utilisateur.</td><td>Les droits résiduels lors d'un départ ou d'une réaffectation.</td></tr>
+        <tr><td>Double authentification</td><td>TOTP sur tous les comptes d'administration. Secrets stockés dans une application distincte du coffre.</td><td>La réutilisation d'un mot de passe compromis. Séparer coffre et TOTP évite le point de compromission unique.</td></tr>
+        <tr><td>SSH par clé uniquement</td><td>Clés ed25519, authentification par mot de passe désactivée, <code>MaxAuthTries 3</code>, <code>LoginGraceTime 30</code>.</td><td>Les attaques par force brute et par dictionnaire.</td></tr>
+        <tr><td>Validation en session parallèle</td><td>Toute modification d'un mécanisme d'authentification est testée sur une seconde session avant fermeture de la première.</td><td>Le verrouillage hors de sa propre machine — cause classique de déplacement physique en urgence.</td></tr>
+        <tr><td>Refus par défaut</td><td>Politique <em>deny all</em> sur toutes les interfaces, autorisations explicites uniquement.</td><td>Les flux latéraux non prévus entre équipements de confiance différente.</td></tr>
+        <tr><td>Alertes sur compte dédié</td><td>Messagerie d'infrastructure séparée, mot de passe d'application, portée limitée à l'envoi.</td><td>L'exposition de la messagerie personnelle — le secret SMTP est stocké en clair côté serveur.</td></tr>
+        <tr><td>Gestion des secrets</td><td>Coffre dédié à l'infrastructure, cloisonné du coffre personnel, organisé par machine.</td><td>Le mélange des périmètres et la perte de traçabilité des accès.</td></tr>
+        <tr><td>Surveillance matérielle</td><td>Contrôle SMART automatisé avec alerte par messagerie sur seuil.</td><td>La découverte d'une panne disque au moment de la restauration.</td></tr>
+        <tr><td>Minimisation des données</td><td>Aucune donnée personnelle inutile dans les comptes techniques (nom, prénom laissés vides).</td><td>La collecte réflexe d'informations dont le système n'a pas besoin.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Conformité</h3>
+  <ul>
+    <li><strong>ANSSI</strong> — nommage explicite des équipements et des règles, cloisonnement réseau, moindre privilège, journalisation centralisée, authentification forte pour l'administration.</li>
+    <li><strong>CNIL / RGPD</strong> — exception domestique respectée pour la vidéosurveillance, champ de vision limité à la propriété, minimisation des données dans les comptes, durée de conservation vidéo bornée et justifiée par le dimensionnement.</li>
+    <li><strong>ITIL</strong> — gestion des changements (aucune modification sans consignation), gestion des incidents (registre avec cause et résolution), gestion de la configuration (inventaire à jour), documentation d'exploitation destinée à un tiers qui ne connaît pas l'infrastructure.</li>
+  </ul>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <span class="sec-num">§ 10 — Exploitation</span>
+  <h2>Une infrastructure qui prévient avant de tomber</h2>
+  <p>
+    La supervision couvre l'ensemble du périmètre, y compris les équipements qui ne sont pas des
+    serveurs : pare-feu, switch, onduleur. Un onduleur non supervisé est un onduleur dont on découvre
+    la batterie morte pendant la coupure.
+  </p>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>Domaine</th><th>Indicateurs suivis</th><th>Déclenchement</th></tr></thead>
+      <tbody>
+        <tr><td>Stockage</td><td>Compteurs SMART, secteurs réalloués, arrêts non propres, état des pools ZFS, taux de remplissage</td><td>Alerte immédiate sur erreur, seuil d'avertissement à 80 % de remplissage</td></tr>
+        <tr><td>Sauvegardes</td><td>Résultat des tâches, âge de la dernière sauvegarde réussie, taux de déduplication</td><td>Alerte si aucune sauvegarde réussie depuis 26 h — la vérification porte sur le succès, pas sur l'exécution</td></tr>
+        <tr><td>Réseau</td><td>État des liens, débit par VLAN, table ARP, tentatives de flux refusées</td><td>Alerte sur perte de lien et sur pic de refus — signal d'un équipement mal configuré ou compromis</td></tr>
+        <tr><td>Énergie</td><td>Tension d'entrée, autonomie restante, cycles de batterie</td><td>Bascule sur batterie notifiée, arrêt ordonné des hôtes sur seuil d'autonomie</td></tr>
+        <tr><td>Services</td><td>Disponibilité applicative, validité des certificats, charge et mémoire</td><td>Alerte à 21 jours avant expiration d'un certificat</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Journal des incidents</h3>
+  <p>
+    Chaque incident est consigné avec son symptôme, sa cause réelle et sa résolution. Extrait :
+  </p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Symptôme</th><th>Cause</th><th>Résolution</th></tr></thead>
+      <tbody>
+        <tr><td>BIOS perdant ses réglages à chaque coupure secteur</td><td>Pile de carte mère épuisée</td><td>Remplacement. Sans cela, l'IOMMU se désactivait à chaque coupure et le passage direct du GPU tombait en panne de façon apparemment aléatoire.</td></tr>
+        <tr><td>Échec de connexion SSH après réinstallation</td><td>Empreinte du serveur modifiée — protection contre l'usurpation, fonctionnement normal</td><td>Suppression de l'entrée obsolète côté client, puis revalidation de l'empreinte.</td></tr>
+        <tr><td>Refus d'enregistrement d'une configuration, « caractère de contrôle inattendu »</td><td>Caractère invisible introduit par un copier-coller depuis un navigateur</td><td>Saisie manuelle du champ. Enseignement consigné : se méfier du copier-coller dans les champs de configuration.</td></tr>
+        <tr><td>Interruption d'un test SMART long</td><td>Micro-coupure secteur</td><td>Test relancé. Incident versé au dossier justifiant l'achat prioritaire de l'onduleur.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Coût d'exploitation</h3>
+  <p>
+    Environ <strong>307 € par an</strong>, électricité comprise, hors amortissement du matériel.
+    Le poste est suivi comme un coût de service : il conditionne les arbitrages d'extension et
+    fait partie des éléments qu'un décideur attend dans un dossier d'architecture.
+  </p>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="s11">
+  <span class="sec-num">§ 11 — Arbitrages assumés</span>
+  <h2>Ce qui n'est pas redondé, et pourquoi</h2>
+  <p class="lede">
+    Cette section est délibérément mise en avant. Une infrastructure qui prétend n'avoir aucune
+    faiblesse n'a simplement pas été analysée. Chaque écart par rapport à ce qui serait exigé en
+    production est identifié, chiffré en risque, et compensé par une mesure de repli.
+  </p>
+
+  <div class="tw">
+    <table>
+      <caption>Écarts assumés. La colonne « compensation » est ce qui distingue un compromis maîtrisé d'une négligence.</caption>
+      <thead><tr><th>Écart</th><th>Attendu en production</th><th>Risque accepté</th><th>Compensation en place</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Mémoire sans correction d'erreur</td>
+          <td>Mémoire ECC</td>
+          <td>Corruption silencieuse en mémoire, non détectée</td>
+          <td>ZFS avec sommes de contrôle sur chaque bloc, vérification périodique des pools, sauvegardes multiples permettant de remonter à un état antérieur sain</td>
+        </tr>
+        <tr>
+          <td>Disque système unique sur l'hyperviseur</td>
+          <td>Miroir de deux disques</td>
+          <td>Indisponibilité de l'hyperviseur sur panne du support</td>
+          <td>Sauvegarde quotidienne des VM sur machine séparée, procédure de réinstallation documentée, RTO visé à 4 h. Le passage en miroir est chiffré et planifié.</td>
+        </tr>
+        <tr>
+          <td>Alimentations non redondées</td>
+          <td>Double alimentation par machine</td>
+          <td>Arrêt d'un hôte sur défaillance d'alimentation</td>
+          <td>Onduleur à régulation de tension, arrêt ordonné piloté, alimentation de rechange conservée en stock</td>
+        </tr>
+        <tr>
+          <td>Pare-feu unique</td>
+          <td>Deux pare-feux en haute disponibilité</td>
+          <td>Coupure totale d'accès sur panne matérielle</td>
+          <td>Configuration exportée et versionnée, matériel identique disponible, procédure de restauration écrite. Un second boîtier reste l'option la moins coûteuse d'amélioration.</td>
+        </tr>
+        <tr>
+          <td>Administration depuis un poste polyvalent</td>
+          <td>Poste d'administration dédié et durci</td>
+          <td>Compromission du poste ouvrant l'accès à l'administration</td>
+          <td>Double authentification obligatoire, source d'administration restreinte par adresse, sessions journalisées, clés SSH protégées par phrase de passe</td>
+        </tr>
+        <tr>
+          <td>Absence de site de secours</td>
+          <td>Site de reprise d'activité</td>
+          <td>Perte totale sur sinistre du domicile</td>
+          <td>Copie hors ligne physiquement séparée et copie distante chiffrée — les données survivent, le service est reconstruit</td>
+        </tr>
+        <tr>
+          <td>Vidéo non sauvegardée</td>
+          <td>Selon la valeur métier des enregistrements</td>
+          <td>Perte de l'historique vidéo sur panne du pool</td>
+          <td>Décision explicite : 216 Go/jour pour une donnée à durée de vie de 8 jours n'a pas de valeur de restauration. Les deux disques sont agrégés, la panne d'un seul est acceptée comme telle.</td>
+        </tr>
+        <tr>
+          <td>Double NAT opérateur</td>
+          <td>Adresse publique routée ou mode pont</td>
+          <td>Diagnostic réseau alourdi, aucun flux entrant IPv4</td>
+          <td>VPN en IPv6 sur préfixe délégué, relais externe en repli. Demande de retour en IPv4 publique formulée auprès de l'opérateur.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    <b>Principe de conception retenu.</b> À budget contraint, la priorité va systématiquement à ce qui
+    protège les <em>données</em> plutôt qu'à ce qui protège la <em>disponibilité</em>. Une indisponibilité
+    de quatre heures est acceptable dans ce contexte ; une perte de données ne l'est pas. Tous les
+    arbitrages ci-dessus découlent de cette hiérarchie, posée avant les achats — pas justifiée après coup.
+  </div>
+</section>
+
+<!-- ============ 12 ============ -->
+<section id="s12">
+  <span class="sec-num">§ 12 — Avancement</span>
+  <h2>État réel du déploiement</h2>
+  <p>
+    Le projet est découpé en huit jalons, chacun clôturé par une recette documentée. L'ordre n'est
+    pas négociable sur un point : <strong>les sauvegardes sont opérationnelles et testées avant la mise
+    en service du premier service utilisateur.</strong>
+  </p>
+
+  <div class="note">
+    <b>Première itération.</b> Une version antérieure de cette infrastructure a été montée au
+    printemps 2026 sur une configuration plus modeste, avec un plan de segmentation en quatre
+    domaines. Elle a été démontée et reconstruite après montée en puissance matérielle et refonte
+    du plan d'adressage — d'où le passage à six VLAN et la reprise complète du dossier. Ce document
+    ne décrit que l'infrastructure actuelle ; la documentation de l'itération précédente a été
+    retirée pour éviter toute lecture contradictoire.
+  </div>
+
+  <ol class="ms">
+    <li><span class="j">J1</span><span class="t">Socle de virtualisation<small>Installation ZFS, IOMMU, durcissement SSH, TOTP, notifications, supervision disques — recette signée</small></span><span class="chip c-ok">Réalisé</span></li>
+    <li><span class="j">J2</span><span class="t">Stockage<small>Qualification SMART de l'ensemble des supports, création et déclaration des pools</small></span><span class="chip c-ok">Réalisé</span></li>
+    <li><span class="j">J3</span><span class="t">Pare-feu &amp; segmentation<small>pfSense installé et sécurisé. VLAN, matrice de flux et bascule d'adressage conditionnés à la mise en place du switch cœur</small></span><span class="chip c-warn">En cours</span></li>
+    <li><span class="j">J4</span><span class="t">Sauvegarde &amp; restauration<small>Serveur PBS installé. Dépôt, politique de rétention et premier test de restauration à finaliser</small></span><span class="chip c-warn">En cours</span></li>
+    <li><span class="j">J5</span><span class="t">Services techniques<small>DNS et filtrage, reverse proxy, supervision, journalisation centralisée</small></span><span class="chip c-plan">Planifié</span></li>
+    <li><span class="j">J6</span><span class="t">Vidéosurveillance<small>Frigate, passage direct du GPU, intégration des caméras, réglage de la rétention</small></span><span class="chip c-plan">Planifié</span></li>
+    <li><span class="j">J7</span><span class="t">Domotique<small>Home Assistant, passerelle Zigbee, courtier MQTT, capteurs</small></span><span class="chip c-plan">Planifié</span></li>
+    <li><span class="j">J8</span><span class="t">Services utilisateurs<small>Stockage de fichiers, automatisations, extension extérieure vers le local déporté</small></span><span class="chip c-plan">Planifié</span></li>
+  </ol>
+
+  <h3>Ce qui est effectivement en service aujourd'hui</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Élément</th><th>État</th><th>Détail</th></tr></thead>
+      <tbody>
+        <tr><td>hyp01 — hyperviseur</td><td><span class="chip c-ok">En service</span></td><td>Proxmox VE sur ZFS, dépôts corrigés, système à jour, IOMMU vérifié, GPU isolé dans son propre groupe, TOTP et SSH par clé actifs, notifications testées, surveillance disques active</td></tr>
+        <tr><td>Pools de stockage</td><td><span class="chip c-ok">En service</span></td><td>Trois pools créés et déclarés, supports qualifiés au SMART</td></tr>
+        <tr><td>fw01 — pare-feu</td><td><span class="chip c-warn">Installé</span></td><td>pfSense opérationnel, WAN et LAN configurés, compte d'administration nommé, SSH actif, configuration exportée. Interfaces VLAN en attente du switch managé.</td></tr>
+        <tr><td>bck01 — sauvegarde</td><td><span class="chip c-warn">Installé</span></td><td>PBS installé. Dépôt de sauvegardes et durcissement en cours de finalisation.</td></tr>
+        <tr><td>swc01 — switch cœur</td><td><span class="chip c-plan">À acquérir</span></td><td>Modèle sélectionné sur critères de bruit, de fonctionnalités 802.1Q et de coût. Bloque J3.</td></tr>
+        <tr><td>Onduleur</td><td><span class="chip c-plan">À acquérir</span></td><td>Line-interactive, compatibilité NUT à valider. Priorité 1 au vu des relevés électriques.</td></tr>
+        <tr><td>Services applicatifs</td><td><span class="chip c-plan">Planifié</span></td><td>Déploiement conditionné à la validation d'un test de restauration — règle de gouvernance du projet.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 13 ============ -->
+<section id="s13">
+  <span class="sec-num">§ 13 — Compétences</span>
+  <h2>Compétences mises en œuvre</h2>
+  <p>
+    Ce projet est mené seul, de la conception à l'exploitation, avec production documentaire continue.
+    Les compétences ci-dessous sont exercées en conditions réelles, pas simulées en salle.
+  </p>
+
+  <h4>Réseau</h4>
+  <div class="tags">
+    <span>VLAN 802.1Q</span><span>Trunk / accès</span><span>Routage inter-VLAN</span><span>pfSense</span>
+    <span>Filtrage en liste blanche</span><span>NAT &amp; double NAT</span><span>DHCP / DNS</span>
+    <span>WireGuard</span><span>IPv6 &amp; préfixe délégué</span><span>Plan d'adressage</span>
+    <span>Fibre monomode / SFP</span><span>PoE</span>
+  </div>
+
+  <h4>Systèmes &amp; virtualisation</h4>
+  <div class="tags">
+    <span>Proxmox VE</span><span>KVM / LXC</span><span>ZFS</span><span>IOMMU / VFIO</span>
+    <span>Passage direct GPU &amp; USB</span><span>Debian</span><span>SSH durci</span><span>systemd</span>
+    <span>smartctl / nvme-cli</span><span>Reverse proxy &amp; TLS</span>
+  </div>
+
+  <h4>Sécurité</h4>
+  <div class="tags">
+    <span>Segmentation réseau</span><span>Moindre privilège</span><span>Authentification forte</span>
+    <span>Gestion des secrets</span><span>Journalisation centralisée</span><span>Durcissement</span>
+    <span>Référentiels ANSSI</span><span>RGPD / CNIL</span><span>Analyse de risque</span>
+  </div>
+
+  <h4>Exploitation &amp; méthode</h4>
+  <div class="tags">
+    <span>Supervision Zabbix</span><span>Sauvegarde PBS</span><span>RPO / RTO</span>
+    <span>Test de restauration</span><span>Gestion des changements</span><span>Gestion des incidents</span>
+    <span>Documentation ITIL</span><span>Découpage en jalons</span><span>Chiffrage &amp; arbitrage</span>
+  </div>
+
+  <div class="note">
+    <b>Méthode de travail.</b> Chaque jalon suit le même cycle : objectif écrit, choix techniques
+    justifiés avant exécution, exécution, vérification par test, consignation des incidents et des
+    enseignements. La documentation n'est pas produite après coup — elle est le livrable du jalon.
+    C'est ce qui permet aujourd'hui de reprendre n'importe quelle décision prise il y a trois mois
+    et d'en retrouver la raison.
+  </div>
+
+</section>
+
+<!-- ============ 15 ============ -->
+<section id="s14">
+  <span class="sec-num">§ 14 — Contact</span>
+  <h2>Poste recherché</h2>
+  <p>
+    Technicien systèmes et réseaux, administrateur systèmes junior, technicien support niveau 2,
+    exploitation et infogérance. Disponible immédiatement, mobile, permis B.
+  </p>
+
+  <dl class="contact">
+    <div><dt>Nom</dt><dd>Anthony Gaspari</dd></div>
+    <div><dt>Formation</dt><dd>BTS TSSR</dd></div>
+    <div><dt>Courriel</dt><dd><a href="mailto:antho.gspr@gmail.com">antho.gspr@gmail.com</a></dd></div>
+  </dl>
+
+  <p>
+    Ce dossier est tenu à jour au fil des jalons. La date et le numéro de version figurent en tête
+    de page — si vous consultez ce document après un entretien, il aura probablement changé.
+  </p>
+
+  <footer>
+    <span>Dossier d'architecture technique — DAT-001 v1.4</span>
+    <span>Anthony Gaspari · BTS TSSR</span>
+    <span>Août 2026</span>
+  </footer>
+</section>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav.toc a'));
+  var map = {};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+  var secs = Array.prototype.slice.call(document.querySelectorAll('main section'));
+  if(!('IntersectionObserver' in window)) return;
+  var visible = {};
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ visible[e.target.id] = e.isIntersecting ? e.intersectionRatio : 0; });
+    var best = null, bestV = 0;
+    secs.forEach(function(s){
+      var v = visible[s.id] || 0;
+      if(v > bestV){ bestV = v; best = s.id; }
+    });
+    links.forEach(function(a){ a.classList.remove('on'); });
+    if(best && map[best]) map[best].classList.add('on');
+  }, {rootMargin:'-10% 0px -60% 0px', threshold:[0,.25,.5,.75,1]});
+  secs.forEach(function(s){ io.observe(s); });
+})();
+</script>
