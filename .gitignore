@@ -1,0 +1,14 @@
+# Secrets — ne jamais versionner
+*.key
+*.pem
+*.p12
+secrets/
+.env
+
+# Sauvegardes de configuration brutes
+*.xml.bak
+config-*.xml
+
+# Systeme
+.DS_Store
+Thumbs.db
